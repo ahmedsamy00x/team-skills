@@ -12,7 +12,7 @@ Actual: the PDF total is 1,197 while the page shows 1,284.
 Steps: 1. Log in as qa-owner 2. Go to Reports > Monthly Summary 3. Click Export > PDF 4. Compare the totals.
 ```
 
-## Bug: after (about 90 words)
+## Bug: after (about 90 words, plus folded details)
 
 ```markdown
 **[Reports][FE] PDF export totals only the rows on the current page**
@@ -29,13 +29,23 @@ The PDF total matches the page total.
 3. Compare the PDF's totals row with the page.
 
 **Note**
-Guess: the PDF reads the current page instead of all rows. With 100 rows per page the totals match. Screenshots and the PDF are attached.
+Guess: the PDF reads the current page instead of all rows. With 100 rows per page the totals match.
+
+<details><summary>Technical details</summary>
+
+**Request**: `POST /api/reports/export` → 200, a 312 KB PDF.
+**Check**: 25 rows per page gives a PDF total of 1,197; 100 rows per page gives 1,284.
+**Environment**: staging; Chrome 122, Firefox 123 and Edge.
+**Attachments**: `screenshot-1.png` and `screenshot-2.png` (page and PDF totals), `export.pdf`, `export.har` (the export request).
+
+</details>
 ```
 
 What changed:
 
 - The title names the fault, not the session that found it.
-- The checklist step, the accounts, the re-check date and the browsers are gone: none of them helps a reader fix it.
+- The checklist step, the accounts and the re-check date are gone: none of them helps a reader fix it.
+- The request, the rows-per-page check, the browsers and the attachments moved into Technical details, folded under the short part.
 - Expected and Steps each appear once.
 - "Probably Front" became the `[FE]` tag, and the cause is labelled as a guess.
 

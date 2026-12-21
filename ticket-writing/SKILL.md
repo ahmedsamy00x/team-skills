@@ -18,7 +18,7 @@ Every ticket passes the **5-second test**: someone opening it knows what goes wr
 **Shorten**: the user points you at an existing ticket.
 
 1. Read all of it: description, every field, comments.
-2. Rewrite it in the template that fits, keeping every fact the reader needs.
+2. Rewrite it in the template that fits. Facts everyone needs go in the short part; technical facts move to Technical details, so nothing useful is lost.
 3. Show it in chat. Post it as a comment titled "Short version" only when asked. The reporter's description stays as written.
 
 The work is done when the draft passes every checklist line.
@@ -28,11 +28,11 @@ The work is done when the draft passes every checklist line.
 1. **Title**: `[Product][FE/BE] What goes wrong, where`, in the user's words. Add FE or BE when you know which side owns it.
 2. **Symptom first**: the first sentence is what the user sees, with one real example: a URL, a record, a value.
 3. **One home per fact**: when the tracker has fields for Expected, Actual or Steps, those facts live there and nowhere else. The description carries the rest.
-4. **One example, not the dataset**: logs, counts, run IDs and screenshots go in attachments. The text quotes the one line that proves the point.
+4. **Details folded, bulk attached**: what only the fixer needs (the request, the response, the error, a query, the environment) goes in a collapsed **Technical details** section at the end of the description. Anything over about 30 lines (full logs, HAR files, long payloads) is an attachment that section names, quoting the one line that matters.
 5. **The problem, not the investigation**: every line describes the problem or the fix. How it was found, with which tool, and when it was re-checked stay in your notes.
 6. **Known or labelled**: a cause or fix goes in when it is known. A guess starts with "Guess:".
 7. **Plain words**: short sentences, one idea per bullet, everyday words.
-8. **Under 150 words** in the description.
+8. **Under 150 words** in the description, Technical details aside.
 
 ## Templates
 
@@ -51,8 +51,19 @@ One sentence.
 1. Up to 5 steps, starting from a URL or a page name.
 
 **Note** (optional)
-A known cause or fix, or a labelled guess. Point to the attachments.
+A known cause or fix, or a labelled guess.
+
+<details><summary>Technical details</summary>
+
+**Error**: the line that proves it.
+**Request**: method, path, status.
+**Environment**: where it was seen.
+**Attachments**: each file, and what it holds.
+
+</details>
 ```
+
+The collapsed section is `<details>` in Markdown trackers and an **Expand** element in Jira (`/expand` in the editor; mcp-atlassian writes it from `{expand:Technical details}…{expand}`). Leave out the lines you have nothing for.
 
 Task:
 
@@ -92,9 +103,9 @@ A Proposal lays out options and leaves the choice to its reader.
 - [ ] The title names what goes wrong and where.
 - [ ] The first sentence is the symptom, with one real example.
 - [ ] Each fact appears once, in its own field where one exists.
-- [ ] Data and logs are in attachments; the text quotes one line at most.
+- [ ] Fixer-only details sit in the collapsed Technical details section; anything over about 30 lines is an attachment.
 - [ ] Every line is about the problem or the fix.
-- [ ] The description is under 150 words.
+- [ ] The description is under 150 words, Technical details aside.
 - [ ] The 5-second test passes: what, where, and what "done" looks like.
 
 ## Filing
