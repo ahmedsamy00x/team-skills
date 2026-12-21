@@ -8,25 +8,17 @@ Shared skills for coding agents. Each skill is a folder of plain Markdown, so it
 
 ## Install
 
-Clone once, then link each skill into your agents:
-
 ```bash
-git clone https://github.com/ahmedsamy00x/team-skills.git ~/Work/team-skills
-
-mkdir -p ~/.claude/skills ~/.codex/skills
-ln -s ~/Work/team-skills/ticket-writing ~/.claude/skills/ticket-writing   # Claude Code
-ln -s ~/Work/team-skills/ticket-writing ~/.codex/skills/ticket-writing    # Codex
+npx skills add ahmedsamy00x/team-skills
 ```
 
-Any other agent: tell it to follow `~/Work/team-skills/ticket-writing/SKILL.md`.
+It asks which agents to install into (Claude Code, Codex, Cursor and others) and sets each one up.
 
 ## Update
 
 ```bash
-git -C ~/Work/team-skills pull
+npx skills update
 ```
-
-The links point at the clone, so every agent picks up the change.
 
 ## Use
 
